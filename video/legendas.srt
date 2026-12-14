@@ -1,0 +1,31 @@
+1
+00:00:00,500 --> 00:00:07,000
+ReconAgent: an agent that reconciles messy ledger exports on Archil.
+
+2
+00:00:07,500 --> 00:00:17,000
+Two exports of the same money - different headers, dates and number formats.
+
+3
+00:00:17,500 --> 00:00:25,000
+Duplicates, a wrong amount, missing rows, one broken date - planted on purpose.
+
+4
+00:00:25,500 --> 00:00:46,000
+The agent uploads both files to an Archil disk and runs the reconciliation serverless, next to the data.
+
+5
+00:00:47,000 --> 00:00:57,000
+21 matched. 1 amount mismatch. 5 missing. 2 duplicates. 1 unreadable row. All found.
+
+6
+00:00:58,000 --> 00:01:07,000
+A human-readable report, stored on the disk.
+
+7
+00:01:08,000 --> 00:01:15,500
+Run it again: the audit log on the disk remembers every run.
+
+8
+00:01:16,500 --> 00:01:22,500
+ReconAgent - built on Archil. Code in the description.

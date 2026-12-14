@@ -1,0 +1,42 @@
+{
+  "currency": "usd",
+  "billingPeriod": {
+    "start": 1796083200,
+    "end": 1798761600
+  },
+  "plan": {
+    "id": "free",
+    "name": "Free"
+  },
+  "lines": [],
+  "billedCost": 0.0,
+  "credits": [
+    {
+      "featureId": "sandbox_memory_gib_hours",
+      "name": "Sandbox memory (GiB-hours)",
+      "unit": "GiB-hours",
+      "granted": 2,
+      "remaining": 2,
+      "resetsAt": 1799960344,
+      "expiresAt": null
+    },
+    {
+      "featureId": "sandbox_vcpu_hours",
+      "name": "Sandbox compute (vCPU-hours)",
+      "unit": "vCPU-hours",
+      "granted": 1,
+      "remaining": 1,
+      "resetsAt": 1799960344,
+      "expiresAt": null
+    },
+    {
+      "featureId": "serverless_tool_calls",
+      "name": "Serverless tool calls",
+      "unit": "calls",
+      "granted": 1000,
+      "remaining": 1000,
+      "resetsAt": 1799960344,
+      "expiresAt": null
+    }
+  ]
+}

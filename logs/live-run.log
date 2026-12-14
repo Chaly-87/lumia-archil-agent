@@ -1,0 +1,84 @@
+[2026-12-14T21:05:14.840190+00:00] ReconAgent LIVE run — credential route: Secure Vault surrogate (custom.archil)
+[2026-12-14T21:05:15.685924+00:00] store ready: Archil disk 'lumia-recon-agent' (dsk-00000000002b65fd, region aws-us-east-1, REST)
+[2026-12-14T21:05:15.686172+00:00] --- live run 1 of 2 ---
+ReconAgent run 'demo-20261214T210515686Z' on Archil disk 'lumia-recon-agent' (dsk-00000000002b65fd, region aws-us-east-1, REST)
+  -> uploading inputs to the disk
+  -> uploading reconcile.py to the disk
+  -> executing reconciliation next to the data (exec)
+{
+  "label": "demo-20261214T210515686Z",
+  "a_rows": 24,
+  "b_rows": 26,
+  "matched": 21,
+  "amount_mismatch": 1,
+  "missing_in_b": 2,
+  "missing_in_a": 3,
+  "duplicates_in_a": [],
+  "duplicates_in_b": [
+    "1003",
+    "1018"
+  ],
+  "unparseable_a": 0,
+  "unparseable_b": 1
+}
+  -> fetching report from the disk
+  -> appending to the audit log on the disk
+
+  matched:            21
+  amount mismatches:  1
+  missing in B:       2
+  missing in A:       3
+  duplicate ids in B: ['1003', '1018']
+  unparseable in B:   1
+  report:             runs/demo-20261214T210515686Z/report.md (on the disk)
+[2026-12-14T21:05:33.516006+00:00] run 1 summary: matched=21 mismatch=1 missing_in_b=2 missing_in_a=3 dup_b=['1003', '1018'] unparseable_b=1
+[2026-12-14T21:05:33.516058+00:00] --- live run 2 of 2 ---
+ReconAgent run 'demo-20261214T210533516Z' on Archil disk 'lumia-recon-agent' (dsk-00000000002b65fd, region aws-us-east-1, REST)
+  -> uploading inputs to the disk
+  -> uploading reconcile.py to the disk
+  -> executing reconciliation next to the data (exec)
+{
+  "label": "demo-20261214T210533516Z",
+  "a_rows": 24,
+  "b_rows": 26,
+  "matched": 21,
+  "amount_mismatch": 1,
+  "missing_in_b": 2,
+  "missing_in_a": 3,
+  "duplicates_in_a": [],
+  "duplicates_in_b": [
+    "1003",
+    "1018"
+  ],
+  "unparseable_a": 0,
+  "unparseable_b": 1
+}
+  -> fetching report from the disk
+  -> appending to the audit log on the disk
+
+  matched:            21
+  amount mismatches:  1
+  missing in B:       2
+  missing in A:       3
+  duplicate ids in B: ['1003', '1018']
+  unparseable in B:   1
+  report:             runs/demo-20261214T210533516Z/report.md (on the disk)
+[2026-12-14T21:05:47.494183+00:00] run 2 summary: matched=21 mismatch=1 missing_in_b=2 missing_in_a=3 dup_b=['1003', '1018'] unparseable_b=1
+[2026-12-14T21:05:47.494235+00:00] --- audit log on the disk (persistence proof) ---
+2026-12-14T21:05:29.968850+00:00 run=demo-20261214T210515686Z matched=21 mismatches=1 missing_in_b=2 missing_in_a=3 dup_b=2 store=Archil disk 'lumia-recon-agent' (dsk-00000000002b65fd, region aws-us-east-1, REST)
+2026-12-14T21:05:44.099808+00:00 run=demo-20261214T210533516Z matched=21 mismatches=1 missing_in_b=2 missing_in_a=3 dup_b=2 store=Archil disk 'lumia-recon-agent' (dsk-00000000002b65fd, region aws-us-east-1, REST)
+
+[2026-12-14T21:05:48.773191+00:00] audit.log lines on disk: 2
+[2026-12-14T21:05:48.773243+00:00] --- files on the disk ---
+./audit.log
+./bin/reconcile.py
+./raw/demo-20261214T210515686Z/a.csv
+./raw/demo-20261214T210515686Z/b.csv
+./raw/demo-20261214T210533516Z/a.csv
+./raw/demo-20261214T210533516Z/b.csv
+./runs/demo-20261214T210515686Z/report.md
+./runs/demo-20261214T210515686Z/summary.json
+./runs/demo-20261214T210533516Z/report.md
+./runs/demo-20261214T210533516Z/summary.json
+
+[2026-12-14T21:05:49.980554+00:00] LIVE RUN COMPLETE

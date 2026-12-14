@@ -1,0 +1,68 @@
+=== RUN 1: demo ===
+ReconAgent run 'demo-20261214T205856891Z' on local directory /home/hatch/workspace/archil-hackathon/.local-disk (dry-run)
+  -> uploading inputs to the disk
+  -> uploading reconcile.py to the disk
+  -> executing reconciliation next to the data (exec)
+{
+  "label": "demo-20261214T205856891Z",
+  "a_rows": 24,
+  "b_rows": 26,
+  "matched": 21,
+  "amount_mismatch": 1,
+  "missing_in_b": 2,
+  "missing_in_a": 3,
+  "duplicates_in_a": [],
+  "duplicates_in_b": [
+    "1003",
+    "1018"
+  ],
+  "unparseable_a": 0,
+  "unparseable_b": 1
+}
+  -> fetching report from the disk
+  -> appending to the audit log on the disk
+
+  matched:            21
+  amount mismatches:  1
+  missing in B:       2
+  missing in A:       3
+  duplicate ids in B: ['1003', '1018']
+  unparseable in B:   1
+  report:             runs/demo-20261214T205856891Z/report.md (on the disk)
+
+=== RUN 2: demo again (audit log persists, new run_id) ===
+ReconAgent run 'demo-20261214T205857451Z' on local directory /home/hatch/workspace/archil-hackathon/.local-disk (dry-run)
+  -> uploading inputs to the disk
+  -> uploading reconcile.py to the disk
+  -> executing reconciliation next to the data (exec)
+{
+  "label": "demo-20261214T205857451Z",
+  "a_rows": 24,
+  "b_rows": 26,
+  "matched": 21,
+  "amount_mismatch": 1,
+  "missing_in_b": 2,
+  "missing_in_a": 3,
+  "duplicates_in_a": [],
+  "duplicates_in_b": [
+    "1003",
+    "1018"
+  ],
+  "unparseable_a": 0,
+  "unparseable_b": 1
+}
+  -> fetching report from the disk
+  -> appending to the audit log on the disk
+
+  matched:            21
+  amount mismatches:  1
+  missing in B:       2
+  missing in A:       3
+  duplicate ids in B: ['1003', '1018']
+  unparseable in B:   1
+  report:             runs/demo-20261214T205857451Z/report.md (on the disk)
+
+=== STATUS ===
+audit log on local directory /home/hatch/workspace/archil-hackathon/.local-disk (dry-run) — last 2 runs:
+  2026-12-14T20:58:57.209081+00:00 run=demo-20261214T205856891Z matched=21 mismatches=1 missing_in_b=2 missing_in_a=3 dup_b=2 store=local directory /home/hatch/workspace/archil-hackathon/.local-disk (dry-run)
+  2026-12-14T20:58:57.680243+00:00 run=demo-20261214T205857451Z matched=21 mismatches=1 missing_in_b=2 missing_in_a=3 dup_b=2 store=local directory /home/hatch/workspace/archil-hackathon/.local-disk (dry-run)

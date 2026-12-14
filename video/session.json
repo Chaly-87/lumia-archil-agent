@@ -1,0 +1,113 @@
+{
+  "disk": "Archil disk 'lumia-recon-agent' (dsk-00000000002b65fd, region aws-us-east-1, REST)",
+  "segments": [
+    {
+      "title": "heads",
+      "lines": [
+        "$ head -6 data/exchange.csv",
+        "tx_id,date,amount,currency,description",
+        "TX-1001,2026-12-01,120.50,EUR,Card payment",
+        "TX-1002,2026-12-01,45.00,EUR,Subscription",
+        "TX-1003,2026-12-02,899.99,EUR,Equipment",
+        "TX-1004,2026-12-02,12.30,EUR,Coffee",
+        "TX-1005,2026-12-03,1500.00,EUR,Invoice 1042",
+        "",
+        "$ head -6 data/wallet.csv",
+        "reference,value_date,value,asset,memo",
+        "TX-1004,02/12/2026,12.30,EUR,Coffee",
+        "TX-1019,10/12/2026,210.00,EUR,Course",
+        "TX-1003,02-12-2026,899.99,EUR,Equipment",
+        "TX-1020,2026-12-10 09:41:07,\"54,60\",EUR,Transport",
+        "TX-1021,11-12-2026,720.00,EUR,Invoice 1045"
+      ],
+      "seconds": 0.0
+    },
+    {
+      "title": "problems",
+      "lines": [
+        "$ grep -nE '1003|1010|32/13' data/wallet.csv",
+        "4:TX-1003,02-12-2026,899.99,EUR,Equipment",
+        "24:TX-3000,32/13/2026,10.00,EUR,Broken export row",
+        "26:TX-1010,05/12/2026,205.00,EUR,Consulting",
+        "27:TX-1003,02-12-2026,899.99,EUR,Equipment"
+      ],
+      "seconds": 0.0
+    },
+    {
+      "title": "demo",
+      "lines": [
+        "$ python3 agent.py demo   # live on Archil",
+        "ReconAgent run 'demo-20261214T210640180Z' on Archil disk 'lumia-recon-agent' (dsk-00000000002b65fd, region aws-us-east-1, REST)",
+        "  -> uploading inputs to the disk",
+        "  -> uploading reconcile.py to the disk",
+        "  -> executing reconciliation next to the data (exec)",
+        "{",
+        "  \"label\": \"demo-20261214T210640180Z\",",
+        "  \"a_rows\": 24,",
+        "  \"b_rows\": 26,",
+        "  \"matched\": 21,",
+        "  \"amount_mismatch\": 1,",
+        "  \"missing_in_b\": 2,",
+        "  \"missing_in_a\": 3,",
+        "  \"duplicates_in_a\": [],",
+        "  \"duplicates_in_b\": [",
+        "    \"1003\",",
+        "    \"1018\"",
+        "  ],",
+        "  \"unparseable_a\": 0,",
+        "  \"unparseable_b\": 1",
+        "}",
+        "  -> fetching report from the disk",
+        "  -> appending to the audit log on the disk",
+        "",
+        "  matched:            21",
+        "  amount mismatches:  1",
+        "  missing in B:       2",
+        "  missing in A:       3",
+        "  duplicate ids in B: ['1003', '1018']",
+        "  unparseable in B:   1"
+      ],
+      "seconds": 12.14
+    },
+    {
+      "title": "report",
+      "lines": [
+        "$ python3 agent.py report",
+        "# Reconciliation report \u2014 demo-20261214T210640180Z",
+        "",
+        "- Source A: `a.csv` (24 rows)",
+        "- Source B: `b.csv` (26 rows)",
+        "",
+        "## Summary",
+        "",
+        "| Result | Count |",
+        "|---|---|",
+        "| Matched | 21 |",
+        "| Amount mismatches | 1 |",
+        "| Missing in B | 2 |",
+        "| Missing in A | 3 |",
+        "| Duplicate ids in A | 0 |",
+        "| Duplicate ids in B | 2 |",
+        "| Unparseable rows in A | 0 |",
+        "| Unparseable rows in B | 1 |",
+        "",
+        "## Amount mismatches",
+        "",
+        "- `1010`: A=250.00 EUR vs B=205.00 EUR (diff 45.00)",
+        ""
+      ],
+      "seconds": 1.12
+    },
+    {
+      "title": "status",
+      "lines": [
+        "$ python3 agent.py status",
+        "audit log on Archil disk 'lumia-recon-agent' (dsk-00000000002b65fd, region aws-us-east-1, REST) \u2014 3 runs:",
+        "  2026-12-14T21:05:29.968850+00:00 run=demo-20261214T210515686Z matched=21 mismatches=1 missing_in_b=2 missing_in_a=3 dup_b=2 store=Archil disk 'lumia-recon-agent' (dsk-00000000002b65fd, region aws-us-east-1, REST)",
+        "  2026-12-14T21:05:44.099808+00:00 run=demo-20261214T210533516Z matched=21 mismatches=1 missing_in_b=2 missing_in_a=3 dup_b=2 store=Archil disk 'lumia-recon-agent' (dsk-00000000002b65fd, region aws-us-east-1, REST)",
+        "  2026-12-14T21:06:48.915425+00:00 run=demo-20261214T210640180Z matched=21 mismatches=1 missing_in_b=2 missing_in_a=3 dup_b=2 store=Archil disk 'lumia-recon-agent' (dsk-00000000002b65fd, region aws-us-east-1, REST)"
+      ],
+      "seconds": 1.3
+    }
+  ]
+}

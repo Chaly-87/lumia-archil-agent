@@ -1,0 +1,55 @@
+test_agent_demo_end_to_end_dry_run (test_reconcile.TestLocalStoreAndAgentDryRun.test_agent_demo_end_to_end_dry_run) ... ReconAgent run 'test-20261214T205901925Z' on local directory /tmp/tmp_6ubwd67 (dry-run)
+  -> uploading inputs to the disk
+  -> uploading reconcile.py to the disk
+  -> executing reconciliation next to the data (exec)
+{
+  "label": "test-20261214T205901925Z",
+  "a_rows": 24,
+  "b_rows": 26,
+  "matched": 21,
+  "amount_mismatch": 1,
+  "missing_in_b": 2,
+  "missing_in_a": 3,
+  "duplicates_in_a": [],
+  "duplicates_in_b": [
+    "1003",
+    "1018"
+  ],
+  "unparseable_a": 0,
+  "unparseable_b": 1
+}
+  -> fetching report from the disk
+  -> appending to the audit log on the disk
+ok
+test_store_roundtrip_and_exec (test_reconcile.TestLocalStoreAndAgentDryRun.test_store_roundtrip_and_exec) ... ok
+test_amount_formats (test_reconcile.TestParsing.test_amount_formats) ... ok
+test_date_formats (test_reconcile.TestParsing.test_date_formats) ... ok
+test_id_normalization (test_reconcile.TestParsing.test_id_normalization) ... ok
+test_counts (test_reconcile.TestReconcileSampleData.test_counts) ... ok
+test_fallback_match (test_reconcile.TestReconcileSampleData.test_fallback_match) ... ok
+test_mismatch_detail (test_reconcile.TestReconcileSampleData.test_mismatch_detail) ... ok
+test_missing_ids (test_reconcile.TestReconcileSampleData.test_missing_ids) ... ok
+test_report_and_summary_files (test_reconcile.TestReport.test_report_and_summary_files) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.294s
+
+OK
+wrote /home/hatch/workspace/archil-hackathon/data/exchange.csv (24 rows)
+wrote /home/hatch/workspace/archil-hackathon/data/wallet.csv (26 rows)
+{
+  "label": "test",
+  "a_rows": 24,
+  "b_rows": 26,
+  "matched": 21,
+  "amount_mismatch": 1,
+  "missing_in_b": 2,
+  "missing_in_a": 3,
+  "duplicates_in_a": [],
+  "duplicates_in_b": [
+    "1003",
+    "1018"
+  ],
+  "unparseable_a": 0,
+  "unparseable_b": 1
+}
